@@ -16,7 +16,7 @@ public class Biblioteca{
     
     ArrayList<Usuario>  listaUsuarios = new ArrayList();
     ArrayList<MaterialBiblioteca>  listaMateriales = new ArrayList();
-    ArrayList<Prestamo> listaPrestamos = new ArrayList(null);
+    ArrayList<Prestamo> listaPrestamos = new ArrayList();
     
     //Constructor
     public Biblioteca() {
