@@ -26,7 +26,7 @@ public abstract class MaterialBiblioteca implements IPrestamo{
 
     public void setAnioPublicacion(int anioPublicacion) throws Exception{
         if (anioPublicacion < 1900 || anioPublicacion > 2026) {
-            throw new Exception("Anio de publicacion invalido: ");
+            throw new Exception("Anio de publicacion invalido. \n Intenta de nuevo: ");
         }
         this.anioPublicacion = anioPublicacion;
     }

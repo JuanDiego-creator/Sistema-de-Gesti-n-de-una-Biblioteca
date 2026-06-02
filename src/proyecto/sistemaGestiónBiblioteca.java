@@ -46,240 +46,244 @@ public class sistemaGestiónBiblioteca {
 
             switch (opcion) {
                 case 1:
-                    int registrar = 0;
-                    System.out.println("1. Estudiante");
-                    System.out.println("2. Docente");
-                    System.out.print("Que usuario deseas registrar?: ");
-                    registrar = sc.nextInt();
-                    switch (registrar) {
-                        case 1:
-                            student = new Estudiante();
-                            System.out.println(" \n==== INGRESAR ESTUDIANTE ====");
-                            System.out.print("Ingrese el ID: ");
-                            student.setId(sc.nextInt());
-                            sc.nextLine();
+                                int registrar = 0;
+                                System.out.println("1. Estudiante");
+                                System.out.println("2. Docente");
+                                System.out.print("Que usuario deseas registrar?: ");
+                                registrar = sc.nextInt();
+                                switch (registrar) {
+                                    case 1:
+                                        student = new Estudiante();
+                                        System.out.println(" \n==== INGRESAR ESTUDIANTE ====");
+                                        System.out.print("ID: ");
+                                        student.setId(sc.nextInt());
+                                        sc.nextLine();
 
-                            System.out.print("Ingresa la cedula: ");
-                            student.setCedula(sc.nextInt());
-                            sc.nextLine();
+                                        System.out.print("Cedula: ");
+                                        student.setCedula(sc.nextInt());
+                                        sc.nextLine();
 
-                            System.out.print("Ingresa tu nombre: ");
-                            student.setNombres(sc.nextLine());
+                                        System.out.print("Nombre: ");
+                                        student.setNombres(sc.nextLine());
 
-                            int edadTemp = -1;
-                            do {
-                                try {
-                                    System.out.print("Ingresa la edad: ");
-                                    edadTemp = sc.nextInt();
-                                    sc.nextLine();
-                                    student.setEdad(edadTemp);
-                                } catch (Exception e) {
-                                    System.out.println("Error: " + e.getMessage() + " Intente de nuevo.");
-                                    edadTemp = -1;
+                                        int edadTemp = -1;
+                                        do {
+                                            try {
+                                                System.out.print("Edad: ");
+                                                edadTemp = sc.nextInt();
+                                                sc.nextLine();
+                                                student.setEdad(edadTemp);
+                                            } catch (Exception e) {
+                                                System.out.println("Error: " + e.getMessage());
+                                                edadTemp = -1;
+                                            }
+                                        } while (edadTemp < 0 || edadTemp > 100);
+
+                                        System.out.print("Direccion de domicilio: ");
+                                        student.setDireccionDomicilio(sc.nextLine());
+
+                                        System.out.print("Carrera: ");
+                                        student.setCarrera(sc.nextLine());
+
+                                        System.out.print("Semestre: ");
+                                        student.setSemestre(sc.nextLine());
+                                        System.out.println("!!Estudiante Registrado!!");
+
+                                        biblioteca.agregarUsuario(student);
+                                        break;
+
+                                    case 2:
+                                        teacher = new Docente();
+                                        System.out.println(" \n==== INGRESAR DOCENTE ====");
+                                        System.out.print("ID: ");
+                                        teacher.setId(sc.nextInt());
+                                        sc.nextLine();
+
+                                        System.out.print("Cedula: ");
+                                        teacher.setCedula(sc.nextInt());
+                                        sc.nextLine();
+
+                                        System.out.print("Nombre: ");
+                                        teacher.setNombres(sc.nextLine());
+
+                                        int edadTemp2 = -1;
+                                        do {
+                                            try {
+                                                System.out.print("Edad: ");
+                                                edadTemp2 = sc.nextInt();
+                                                sc.nextLine();
+                                                teacher.setEdad(edadTemp2);
+                                            } catch (Exception e) {
+                                                System.out.println("Error: " + e.getMessage());
+                                                edadTemp2 = -1;
+                                            }
+                                        } while (edadTemp2 < 0 || edadTemp2 > 100);
+
+                                        System.out.print("Direccion de domicilio: ");
+                                        teacher.setDireccionDomicilio(sc.nextLine());
+
+                                        System.out.print("Departamento: ");
+                                        teacher.setDepartamento(sc.nextLine());
+
+                                        System.out.print("Especialidad: ");
+                                        teacher.setEspecialidad(sc.nextLine());
+                                        System.out.println("!!Docente Registrado!!");
+
+                                        biblioteca.agregarUsuario(teacher);
+                                        break;
+
+                                    default:
+                                        throw new AssertionError();
                                 }
-                            } while (edadTemp < 0 || edadTemp > 100);
-
-                            System.out.print("Ingresa la direccion de domicilio: ");
-                            student.setDireccionDomicilio(sc.nextLine());
-
-                            System.out.print("Carrera: ");
-                            student.setCarrera(sc.nextLine());
-
-                            System.out.print("Semestre: ");
-                            student.setSemestre(sc.nextLine());
-                            System.out.println("!!Estudiante Registrado!!");
-
-                            biblioteca.agregarUsuario(student);
-                            break;
-
-                        case 2:
-                            teacher = new Docente();
-                            System.out.println(" \n==== INGRESAR DOCENTE ====");
-                            System.out.print("Ingrese el ID: ");
-                            teacher.setId(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.print("Ingresa la cedula: ");
-                            teacher.setCedula(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.print("Ingresa tu nombre: ");
-                            teacher.setNombres(sc.nextLine());
-
-                            int edadTemp2 = -1;
-                            do {
-                                try {
-                                    System.out.print("Ingresa la edad: ");
-                                    edadTemp2 = sc.nextInt();
-                                    sc.nextLine();
-                                    teacher.setEdad(edadTemp2);
-                                } catch (Exception e) {
-                                    System.out.println("Error: " + e.getMessage() + " Intente de nuevo.");
-                                    edadTemp2 = -1;
-                                }
-                            } while (edadTemp2 < 0 || edadTemp2 > 100);
-
-                            System.out.print("Ingresa la direccion de domicilio: ");
-                            teacher.setDireccionDomicilio(sc.nextLine());
-
-                            System.out.print("Departamento: ");
-                            teacher.setDepartamento(sc.nextLine());
-
-                            System.out.print("Especialidad: ");
-                            teacher.setEspecialidad(sc.nextLine());
-                            System.out.println("!!Docente Registrado!!");
-
-                            biblioteca.agregarUsuario(teacher);
-                            break;
-
-                        default:
-                            throw new AssertionError();
-                    }
-                    break;
+                                break;
 
                 case 2:
-                    System.out.println("1.-Registrar Libro"
-                            + "\n2.-Registrar Revista"
-                            + "\n3.-Registrar Tesis");
-                    System.out.print("Ingrese una opcion: ");
-                    int regis = sc.nextInt();
-                    sc.nextLine();
-                    switch (regis) {
-                        case 1:
-                            book = new Libro();
-                            System.out.println(" \n==== INGRESAR LIBRO ===");
-                            System.out.print("Titulo: ");
-                            book.setTitulo(sc.nextLine());
+                                System.out.println("1.-Registrar Libro"
+                                        + "\n2.-Registrar Revista"
+                                        + "\n3.-Registrar Tesis");
+                                System.out.print("Ingrese una opcion: ");
+                                int regis = sc.nextInt();
+                                sc.nextLine();
+                                switch (regis) {
+                                    case 1:
+                                        book = new Libro();
+                                        System.out.println(" \n==== INGRESAR LIBRO ===");
+                                        System.out.print("Titulo: ");
+                                        book.setTitulo(sc.nextLine());
 
-                            System.out.print("Autor: ");
-                            book.setAutor(sc.nextLine());
+                                        System.out.print("Autor: ");
+                                        book.setAutor(sc.nextLine());
 
-                            int anioTemp = -1;
-                            do {
-                                try {
-                                    System.out.print("Anio de publicacion: ");
-                                    anioTemp = sc.nextInt();
-                                    sc.nextLine();
-                                    book.setAnioPublicacion(anioTemp);
-                                } catch (Exception e) {
-                                    System.out.println("Error: " + e.getMessage() + " Intente de nuevo.");
-                                    anioTemp = -1;
+                                        int anioTemp = -1;
+                                        do {
+                                            try {
+                                                System.out.print("Anio de publicacion: ");
+                                                anioTemp = sc.nextInt();
+                                                sc.nextLine();
+                                                book.setAnioPublicacion(anioTemp);
+                                            } catch (Exception e) {
+                                                System.out.println("Error: " + e.getMessage());
+                                                anioTemp = -1;
+                                            }
+                                        } while (anioTemp < 1900 || anioTemp > 2026);
+
+                                        System.out.print("Codigo: ");
+                                        book.setCodigo(sc.nextInt());
+                                        sc.nextLine();
+
+                                        System.out.print("Genero: ");
+                                        book.setGenero(sc.nextLine());
+
+                                        System.out.print("Numero de paginas: ");
+                                        book.setNumeroPaginas(sc.nextInt());
+                                        sc.nextLine();
+
+                                        biblioteca.agregarMaterial(book);
+                                        System.out.println("Libro registrado con exito...");
+                                        break;
+
+                                    case 2:
+                                        magazine = new Revista();
+                                        System.out.println(" \n==== INGRESAR REVISTA ====");
+                                        System.out.print("Titulo: ");
+                                        magazine.setTitulo(sc.nextLine());
+
+                                        System.out.print("Autor: ");
+                                        magazine.setAutor(sc.nextLine());
+
+                                        int anioTemp2 = -1;
+                                        do {
+                                            try {
+                                                System.out.print("Anio de publicacion: ");
+                                                anioTemp2 = sc.nextInt();
+                                                sc.nextLine();
+                                                magazine.setAnioPublicacion(anioTemp2);
+                                            } catch (Exception e) {
+                                                System.out.println("Error: " + e.getMessage());
+                                                anioTemp2 = -1;
+                                            }
+                                        } while (anioTemp2 < 1900 || anioTemp2 > 2026);
+
+                                        System.out.print("Codigo: ");
+                                        magazine.setCodigo(sc.nextInt());
+                                        sc.nextLine();
+
+                                        System.out.print("Categoria: ");
+                                        magazine.setCategoria(sc.nextLine());
+
+                                        System.out.print("Numero de Edicion: ");
+                                        magazine.setNumeroEdicion(sc.nextInt());
+                                        sc.nextLine();
+
+                                        biblioteca.agregarMaterial(magazine);
+                                        System.out.println("Revista registrada con exito...");
+                                        break;
+
+                                    case 3:
+                                        thesis = new Tesis();
+                                        System.out.println(" ==== INGRESAR TESIS ====");
+                                        System.out.print("Titulo: ");
+                                        thesis.setTitulo(sc.nextLine());
+
+                                        System.out.print("Autor: ");
+                                        thesis.setAutor(sc.nextLine());
+
+                                        int anioTemp3 = -1;
+                                        do {
+                                            try {
+                                                System.out.print("Anio de publicacion: ");
+                                                anioTemp3 = sc.nextInt();
+                                                sc.nextLine();
+                                                thesis.setAnioPublicacion(anioTemp3);
+                                            } catch (Exception e) {
+                                                System.out.println("Error: " + e.getMessage());
+                                                anioTemp3 = -1;
+                                            }
+                                        } while (anioTemp3 < 1900 || anioTemp3 > 2026);
+
+                                        System.out.print("Codigo: ");
+                                        thesis.setCodigo(sc.nextInt());
+                                        sc.nextLine();
+
+                                        System.out.print("Tema: ");
+                                        thesis.setTema(sc.nextLine());
+
+                                        System.out.print("Departamento: ");
+                                        thesis.setDepartamento(sc.nextLine());
+
+                                        biblioteca.agregarMaterial(thesis);
+                                        System.out.println("Tesis registrada con exito...");
+                                        break;
+
+                                    default:
+                                        System.out.println("Opcion incorrecta...");
+                                        break;
                                 }
-                            } while (anioTemp < 1900 || anioTemp > 2026);
-
-                            System.out.print("Codigo: ");
-                            book.setCodigo(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.print("Genero: ");
-                            book.setGenero(sc.nextLine());
-
-                            System.out.print("Numero de paginas: ");
-                            book.setNumeroPaginas(sc.nextInt());
-                            sc.nextLine();
-
-                            biblioteca.agregarMaterial(book);
-                            System.out.println("Libro registrado con exito...");
-                            break;
-
-                        case 2:
-                            magazine = new Revista();
-                            System.out.println(" \n==== INGRESAR REVISTA ====");
-                            System.out.print("Titulo: ");
-                            magazine.setTitulo(sc.nextLine());
-
-                            System.out.print("Autor: ");
-                            magazine.setAutor(sc.nextLine());
-
-                            int anioTemp2 = -1;
-                            do {
-                                try {
-                                    System.out.print("Anio de publicacion: ");
-                                    anioTemp2 = sc.nextInt();
-                                    sc.nextLine();
-                                    magazine.setAnioPublicacion(anioTemp2);
-                                } catch (Exception e) {
-                                    System.out.println("Error: " + e.getMessage() + " Intente de nuevo.");
-                                    anioTemp2 = -1;
-                                }
-                            } while (anioTemp2 < 1900 || anioTemp2 > 2026);
-
-                            System.out.print("Codigo: ");
-                            magazine.setCodigo(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.print("Categoria: ");
-                            magazine.setCategoria(sc.nextLine());
-
-                            System.out.print("Numero de Edicion: ");
-                            magazine.setNumeroEdicion(sc.nextInt());
-                            sc.nextLine();
-
-                            biblioteca.agregarMaterial(magazine);
-                            System.out.println("Revista registrada con exito...");
-                            break;
-
-                        case 3:
-                            thesis = new Tesis();
-                            System.out.println(" ==== INGRESAR TESIS ====");
-                            System.out.print("Titulo: ");
-                            thesis.setTitulo(sc.nextLine());
-
-                            System.out.print("Autor: ");
-                            thesis.setAutor(sc.nextLine());
-
-                            int anioTemp3 = -1;
-                            do {
-                                try {
-                                    System.out.print("Anio de publicacion: ");
-                                    anioTemp3 = sc.nextInt();
-                                    sc.nextLine();
-                                    thesis.setAnioPublicacion(anioTemp3);
-                                } catch (Exception e) {
-                                    System.out.println("Error: " + e.getMessage() + " Intente de nuevo.");
-                                    anioTemp3 = -1;
-                                }
-                            } while (anioTemp3 < 1900 || anioTemp3 > 2026);
-
-                            System.out.print("Codigo: ");
-                            thesis.setCodigo(sc.nextInt());
-                            sc.nextLine();
-
-                            System.out.print("Tema: ");
-                            thesis.setTema(sc.nextLine());
-
-                            System.out.print("Departamento: ");
-                            thesis.setDepartamento(sc.nextLine());
-
-                            biblioteca.agregarMaterial(thesis);
-                            System.out.println("Tesis registrada con exito...");
-                            break;
-
-                        default:
-                            System.out.println("Opcion incorrecta...");
-                            break;
-                    }
-                    break;
+                                break;
 
                 case 3:
+                    if (student != null || teacher != null){
                     biblioteca.mostrarUsuarios();
+                    }else  {System.out.println("Debe registar primero un usuario..");}
                     break;
 
                 case 4:
+                    if (book != null || magazine != null || thesis != null){
                     biblioteca.mostrarMateriales();
+                    }else {System.out.println("Registre primero los materiales!!");}
                     break;
 
                 case 5:
                     try {
-                        // Validar que existan usuarios registrados
+                      
                         if (student == null && teacher == null) {
                             throw new DatosInvalidosException();
                         }
-                        // Validar que existan materiales registrados
+                 
                         if (book == null && magazine == null && thesis == null) {
                             throw new DatosInvalidosException();
                         }
-                        // Validar limite de prestamos (maximo 3)
+                     
                         if (biblioteca.getListaPrestamos().size() >= 3) {
                             throw new LimitePrestamosException();
                         }
@@ -300,7 +304,7 @@ public class sistemaGestiónBiblioteca {
                         System.out.print("Ingrese el titulo del material: ");
                         String tituloBuscar = sc.nextLine();
 
-                        // Verificar si el material existe
+                     
                         boolean existe = false;
                         for (MaterialBiblioteca m : biblioteca.getListaMateriales()) {
                             if (tituloBuscar.equalsIgnoreCase(m.getTitulo())) {
@@ -409,6 +413,7 @@ public class sistemaGestiónBiblioteca {
 
                 case 8:
                     System.out.println("\nCerrando programa...");
+                    System.out.println("BUEN DIA FUTUROS PROGRAMADORES");
                     break;
 
                 default:

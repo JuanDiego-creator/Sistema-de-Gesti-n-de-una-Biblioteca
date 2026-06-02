@@ -1,7 +1,7 @@
 package Excepciones;
 
 public class DatosInvalidosException extends Exception {
-    private String mensaje = "Los datos ingresados son inválidos.";
+    private String mensaje = "Datos invalidos";
 
     public String getMensaje() {
         return mensaje;
