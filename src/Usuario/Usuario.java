@@ -30,7 +30,10 @@ public class Usuario {
         return edad;
     }
 
-    public void setEdad(int edad) {
+    public void setEdad(int edad) throws Exception{
+        if (edad < 0 || edad > 100) {
+            throw new Exception("La edad no puede ser negativa ni mayor a 100.");
+        }
         this.edad = edad;
     }
 
@@ -57,13 +60,5 @@ public class Usuario {
                 + "\nNombre: " + nombres
                 + "\nEdad: " + edad
                 + "\nDireccion de Domicilio: " + direccionDomicilio);
-    }
-    
-    public  void consultarMateriales(){
-        
-    }
-    
-    public  void solicitarPrestamos(){
-        
-    }
+    }   
 }

@@ -1,6 +1,5 @@
 package Biblioteca;
 
-
 import MaterialBiblioteca.MaterialBiblioteca;
 import Prestamo.Prestamo;
 import Usuario.Usuario;
@@ -8,8 +7,6 @@ import java.util.ArrayList;
 
 public class Biblioteca{
     //Atribuos
-    
-
     Usuario usuario;
     MaterialBiblioteca material;
     Prestamo prestamo;
@@ -89,10 +86,6 @@ public class Biblioteca{
         for (Prestamo p : listaPrestamos) {
         p.mostrarDatos();
         }
-    }
-    
-    public void devolverMaterial(){
-        
     }
     
     public void agregarUsuario(Usuario u){

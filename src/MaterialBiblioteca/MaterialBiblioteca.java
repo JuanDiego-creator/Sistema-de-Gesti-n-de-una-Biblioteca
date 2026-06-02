@@ -7,9 +7,11 @@ public abstract class MaterialBiblioteca implements IPrestamo{
     protected String titulo, autor;
     protected boolean disponible = true;
 
+    //Constructor
     public MaterialBiblioteca() {
     }
-
+    
+    //Getters y setters
     public int getCodigo() {
         return codigo;
     }
@@ -22,7 +24,10 @@ public abstract class MaterialBiblioteca implements IPrestamo{
         return anioPublicacion;
     }
 
-    public void setAnioPublicacion(int anioPublicacion) {
+    public void setAnioPublicacion(int anioPublicacion) throws Exception{
+        if (anioPublicacion < 1900 || anioPublicacion > 2026) {
+            throw new Exception("Anio de publicacion invalido: ");
+        }
         this.anioPublicacion = anioPublicacion;
     }
 
@@ -69,5 +74,4 @@ public abstract class MaterialBiblioteca implements IPrestamo{
     @Override
     public abstract void devolver();
         
-    
 }

@@ -1,9 +1,8 @@
 
 package MaterialBiblioteca;
 
-import Interface.IPrestamo;
 
-public class Tesis extends MaterialBiblioteca implements IPrestamo{
+public class Tesis extends MaterialBiblioteca{
     //Atributos
     private String tema, departamento;
     

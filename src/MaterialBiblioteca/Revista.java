@@ -1,8 +1,7 @@
 package MaterialBiblioteca;
 
-import Interface.IPrestamo;
 
-public class Revista extends MaterialBiblioteca implements IPrestamo{
+public class Revista extends MaterialBiblioteca{
     //Atributos
     private String categoria;
     private int numeroEdicion;

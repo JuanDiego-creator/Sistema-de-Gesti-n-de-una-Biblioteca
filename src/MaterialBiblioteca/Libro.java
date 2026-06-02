@@ -1,9 +1,8 @@
 package MaterialBiblioteca;
 
-import Interface.IPrestamo;
 import MaterialBiblioteca.MaterialBiblioteca;
 
-public class Libro extends MaterialBiblioteca implements IPrestamo{
+public class Libro extends MaterialBiblioteca{
     //Atributos
     private String genero;
     private int numeroPaginas;
@@ -42,7 +41,6 @@ public class Libro extends MaterialBiblioteca implements IPrestamo{
     
     @Override
     public double calcularMulta(int diasRetraso) {
-        
         return diasRetraso * 0.50;
         
     }
